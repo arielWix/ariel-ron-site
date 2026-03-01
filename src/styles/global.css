@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #d4a574;
+  --color-primary-dark: #b8844e;
+  --color-secondary: #2d2d2d;
+  --color-accent: #e8c9a0;
+  --color-bg: #faf7f2;
+  --color-bg-card: #ffffff;
+  --color-text: #333333;
+  --color-text-light: #666666;
+  --color-border: #e5e0d8;
+}
+
+html {
+  direction: rtl;
+  font-family: 'Heebo', 'Assistant', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

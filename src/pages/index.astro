@@ -1,0 +1,71 @@
+---
+import Layout from "../components/layout/layout.astro";
+import RecipeCard from "../components/recipe-card.astro";
+import { getPosts, getCategories } from "../lib/wix";
+
+const { posts: latestPosts } = await getPosts(1, 12);
+
+const allCategories = await getCategories();
+const featuredCategories = allCategories.slice(0, 8);
+---
+
+<Layout>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-[var(--color-accent)]/30 to-transparent py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-[var(--color-secondary)] mb-4">
+        מבשלים עם משפחת חדד
+      </h1>
+      <p class="text-lg text-[var(--color-text-light)] max-w-2xl mx-auto">
+        מתכונים ביתיים, טעימים ופשוטים לכל המשפחה.
+        מעל 1,500 מתכונים מקוריים - בשריים, חלביים, מתוקים ועוד.
+      </p>
+      <a
+        href="/blog"
+        class="inline-block mt-8 px-8 py-3 bg-[var(--color-primary)] text-white rounded-full font-medium hover:bg-[var(--color-primary-dark)] transition-colors"
+      >
+        לכל המתכונים
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Recipes -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-bold text-[var(--color-secondary)]">מתכונים אחרונים</h2>
+      <a href="/blog" class="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] font-medium transition-colors">
+        הצג הכל &larr;
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      {latestPosts.map(post => (
+        <RecipeCard
+          title={post.title}
+          slug={post.slug}
+          image={post.coverImage}
+          date={post.publishedDate}
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-bold text-[var(--color-secondary)]">קטגוריות פופולריות</h2>
+      <a href="/categories" class="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] font-medium transition-colors">
+        כל הקטגוריות &larr;
+      </a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+      {featuredCategories.map(cat => (
+        <a
+          href={`/categories/${cat.slug}`}
+          class="block p-4 bg-white rounded-xl border border-[var(--color-border)] hover:border-[var(--color-primary)] hover:shadow-sm transition-all text-center"
+        >
+          <span class="font-medium text-[var(--color-secondary)]">{cat.label}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

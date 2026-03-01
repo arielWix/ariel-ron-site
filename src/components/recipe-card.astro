@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  image: string;
+  date: string;
+}
+
+const { title, slug, image, date } = Astro.props;
+
+const formattedDate = new Date(date).toLocaleDateString('he-IL', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+
+const imageUrl = image ? `${image}/v1/fill/w_400,h_300,al_c,q_80/${encodeURIComponent(title)}.jpg` : '/placeholder.svg';
+---
+
+<a href={`/post/${slug}`} class="group block">
+  <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-[var(--color-border)]">
+    <div class="aspect-[4/3] overflow-hidden">
+      <img
+        src={imageUrl}
+        alt={title}
+        loading="lazy"
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      />
+    </div>
+    <div class="p-4">
+      <h3 class="font-semibold text-lg text-[var(--color-secondary)] group-hover:text-[var(--color-primary)] transition-colors line-clamp-2">
+        {title}
+      </h3>
+      <time class="text-sm text-[var(--color-text-light)] mt-2 block" datetime={date}>
+        {formattedDate}
+      </time>
+    </div>
+  </article>
+</a>

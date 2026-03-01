@@ -1,0 +1,64 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  baseUrl: string;
+}
+
+const { currentPage, totalPages, baseUrl } = Astro.props;
+
+// Determine the separator: if baseUrl already has params, use &, else use ?
+const separator = baseUrl.includes('?') ? '&' : '?';
+const pageUrl = (p: number) => `${baseUrl}${separator}page=${p}`;
+
+const pages: (number | '...')[] = [];
+const delta = 2;
+
+for (let i = 1; i <= totalPages; i++) {
+  if (i === 1 || i === totalPages || (i >= currentPage - delta && i <= currentPage + delta)) {
+    pages.push(i);
+  } else if (pages[pages.length - 1] !== '...') {
+    pages.push('...');
+  }
+}
+---
+
+{totalPages > 1 && (
+  <nav class="flex justify-center items-center gap-2 mt-12" aria-label="ניווט בין דפים">
+    {currentPage > 1 && (
+      <a
+        href={pageUrl(currentPage - 1)}
+        class="px-4 py-2 rounded-lg bg-white border border-[var(--color-border)] hover:bg-[var(--color-primary)] hover:text-white transition-colors"
+      >
+        הקודם
+      </a>
+    )}
+
+    {pages.map(page => (
+      page === '...' ? (
+        <span class="px-2 text-[var(--color-text-light)]">...</span>
+      ) : (
+        <a
+          href={pageUrl(page)}
+          class:list={[
+            "px-4 py-2 rounded-lg border transition-colors",
+            page === currentPage
+              ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
+              : "bg-white border-[var(--color-border)] hover:bg-[var(--color-accent)]"
+          ]}
+        >
+          {page}
+        </a>
+      )
+    ))}
+
+    {currentPage < totalPages && (
+      <a
+        href={pageUrl(currentPage + 1)}
+        class="px-4 py-2 rounded-lg bg-white border border-[var(--color-border)] hover:bg-[var(--color-primary)] hover:text-white transition-colors"
+      >
+        הבא
+      </a>
+    )}
+  </nav>
+)}

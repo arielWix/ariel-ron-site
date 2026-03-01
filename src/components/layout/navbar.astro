@@ -1,0 +1,25 @@
+---
+const navLinks = [
+  { href: "/", label: "דף הבית" },
+  { href: "/blog", label: "כל המתכונים" },
+  { href: "/categories", label: "קטגוריות" },
+];
+---
+
+<header class="bg-white/90 backdrop-blur-sm border-b border-[var(--color-border)] sticky top-0 z-50">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-3">
+        <span class="text-2xl font-bold text-[var(--color-secondary)]">משפחת חדד</span>
+        <span class="text-sm text-[var(--color-text-light)] hidden sm:block">| מתכונים</span>
+      </a>
+      <div class="flex items-center gap-6">
+        {navLinks.map(link => (
+          <a href={link.href} class="text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors font-medium">
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+</header>

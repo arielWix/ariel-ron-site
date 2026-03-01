@@ -1,0 +1,14 @@
+# Intermediate/source data files (not needed at runtime)
+scraped_recipes.json
+ron-blog-posts.json
+category-posts-map.json
+src/data/full-content.json
+package-lock.json
+
+# Build scripts
+scripts/
+
+# Dev/test files
+*.log
+.DS_Store
+.idea/
